@@ -1,0 +1,23 @@
+const express = require("express");
+const complaintRoutes = express.Router();
+const {
+  postComplaints,
+  putComplaintsByid,
+  getAllComplaintsByUser,
+  getUserType,
+  getUserDetails,
+  deleteComplaints
+} = require("../controller/complaintController");
+const { authorizeWarden } = require("../middleware/auth");
+
+complaintRoutes.post("/complaints", postComplaints);
+complaintRoutes.get("/complaints", getAllComplaintsByUser);
+
+// complaintRoutes.get("/complaints", getAllComplaintsByUser);
+complaintRoutes.put("/complaints/:id", putComplaintsByid);
+complaintRoutes.delete("/complaints/:id", deleteComplaints);
+
+complaintRoutes.get("/userType", getUserType);
+complaintRoutes.get("/userDetails", getUserDetails);
+
+module.exports = complaintRoutes;
